@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROOFSYS — Řešení střech, na která se můžete spolehnout</title>
+<meta name="description" content="Navrhujeme, provádíme a servisujeme ploché střechy a hydroizolace pro průmyslové, komerční a veřejné stavby. Technika, kvalita a jistota.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#0A3D78;
+  --blue-800:#082F5C;
+  --blue-900:#06223F;
+  --aqua:#00B8D9;
+  --aqua-600:#06A6C4;
+  --gray:#F2F4F7;
+  --gray-2:#E9EDF3;
+  --charcoal:#1D2126;
+  --ink:#262C33;
+  --muted:#69727D;
+  --line:#E6EAF0;
+  --white:#fff;
+  --r-lg:30px;
+  --r-md:18px;
+  --r-sm:14px;
+  --maxw:1240px;
+  --shadow:0 30px 70px -40px rgba(10,61,120,.45);
+  --shadow-sm:0 14px 30px -20px rgba(10,61,120,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--white);
+  line-height:1.65;-webkit-font-smoothing:antialiased;font-size:16px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+a{text-decoration:none;color:inherit}
+h1,h2,h3,h4{font-family:'Poppins',sans-serif;color:var(--charcoal);line-height:1.1;
+  letter-spacing:-.02em;font-weight:700}
+h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:700}
+.eyebrow{font-family:'Inter';font-size:.76rem;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--aqua-600);margin-bottom:18px;display:block}
+.lead{color:var(--muted);font-size:1.08rem;max-width:560px}
+section{padding:96px 0}
+
+/* ---------- DROP DEVICE ---------- */
+.drop{display:inline-block;fill:var(--blue)}
+
+/* ---------- BUTTONS (pill + drop chip) ---------- */
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:'Poppins';font-weight:600;
+  font-size:.98rem;padding:14px 16px 14px 26px;border-radius:999px;border:1.5px solid transparent;
+  cursor:pointer;transition:.22s cubic-bezier(.3,.7,.3,1);white-space:nowrap}
+.btn .chip{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
+.btn .chip svg{width:14px;height:17px}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary .chip{background:var(--aqua)}
+.btn-primary .chip svg{fill:#fff}
+.btn-primary:hover{background:var(--blue-800);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.btn-aqua{background:var(--aqua);color:#04323b}
+.btn-aqua .chip{background:rgba(255,255,255,.85)}
+.btn-aqua .chip svg{fill:var(--blue)}
+.btn-aqua:hover{background:#02a7c6;transform:translateY(-2px)}
+.btn-light{background:#fff;color:var(--blue);border-color:var(--gray-2)}
+.btn-light .chip{background:var(--gray)}
+.btn-light .chip svg{fill:var(--blue)}
+.btn-light:hover{border-color:var(--aqua);transform:translateY(-2px)}
+.btn-outline-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn-outline-light .chip{background:rgba(255,255,255,.16)}
+.btn-outline-light .chip svg{fill:#fff}
+.btn-outline-light:hover{border-color:#fff;background:rgba(255,255,255,.08);transform:translateY(-2px)}
+.morelink{font-family:'Poppins';font-weight:600;font-size:.92rem;color:var(--blue);
+  display:inline-flex;align-items:center;gap:8px;transition:.2s}
+.morelink::after{content:"→";transition:transform .2s}
+.morelink:hover{color:var(--aqua-600)}
+.morelink:hover::after{transform:translateX(5px)}
+
+/* ---------- HEADER ---------- */
+header{position:sticky;top:0;z-index:70;background:rgba(255,255,255,.88);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;justify-content:space-between;height:84px;gap:30px}
+.logo{display:flex;align-items:center}
+.logo img{height:28px;width:auto;display:block}
+nav.main{display:flex;gap:34px}
+nav.main a{font-family:'Inter';font-weight:500;font-size:.96rem;color:#3a4450;position:relative;padding:4px 0}
+nav.main a:hover{color:var(--blue)}
+nav.main a::after{content:"";position:absolute;left:0;bottom:-3px;height:2px;width:0;background:var(--aqua);transition:.22s}
+nav.main a:hover::after{width:100%}
+.head-actions{display:flex;align-items:center;gap:22px}
+.head-phone{font-family:'Poppins';font-weight:600;color:var(--charcoal);font-size:1rem;display:flex;align-items:center;gap:9px}
+.head-phone svg{width:17px;height:17px;fill:var(--aqua-600)}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:11px;width:46px;height:46px;cursor:pointer}
+.burger span{display:block;width:20px;height:2px;background:var(--charcoal);margin:4px auto;border-radius:2px}
+
+/* ---------- HERO ---------- */
+.hero{padding:40px 0 70px}
+.hero-card{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--blue);
+  box-shadow:var(--shadow);display:grid;grid-template-columns:0.92fr 1.08fr;min-height:540px}
+.hero-photo{position:relative;background:var(--blue-800) center/cover no-repeat;
+  background-image:url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1100&q=80')}
+.hero-photo::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(120deg,rgba(10,61,120,.35),rgba(6,34,63,.15));mix-blend-mode:multiply}
+.hero-photo::before{content:"";position:absolute;inset:0;z-index:2;
+  background:linear-gradient(90deg,transparent 55%,var(--blue) 99%)}
+.hero-body{position:relative;padding:64px 64px 60px;display:flex;flex-direction:column;justify-content:center;z-index:3}
+.hero-body .eyebrow{color:var(--aqua)}
+.hero h1{color:#fff;font-size:clamp(2.2rem,3.9vw,3.35rem);font-weight:700;letter-spacing:-.025em}
+.hero p{color:#cdddee;margin:24px 0 34px;font-size:1.1rem;max-width:480px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px}
+/* obří kapka watermark */
+.hero-drop{position:absolute;right:-70px;top:50%;transform:translateY(-50%);
+  width:520px;height:auto;opacity:.10;z-index:1;pointer-events:none}
+.hero-drop svg{width:100%;fill:#fff}
+
+/* ---------- VALUE + STATS ---------- */
+.value{padding-top:30px}
+.value-grid{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:22px;align-items:stretch}
+.vcard{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:34px 30px;
+  transition:.22s;display:flex;flex-direction:column}
+.vcard:hover{box-shadow:var(--shadow-sm);transform:translateY(-4px);border-color:#d7e0ec}
+.vcard .di{width:48px;height:48px;border-radius:13px;background:var(--gray);display:grid;place-items:center;margin-bottom:22px}
+.vcard .di svg{width:22px;height:27px}
+.vcard h3{font-size:1.22rem;margin-bottom:10px}
+.vcard p{color:var(--muted);font-size:.96rem;flex:1;margin-bottom:18px}
+.statcard{background:var(--blue);border-radius:var(--r-md);padding:38px 34px;color:#fff;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start;position:relative;overflow:hidden}
+.statcard .sd{position:absolute;right:-40px;bottom:-50px;width:200px;opacity:.08;fill:#fff}
+.stat{position:relative;z-index:1}
+.stat .ic{width:26px;height:26px;fill:var(--aqua);margin-bottom:12px}
+.stat b{font-family:'Poppins';font-weight:700;font-size:2.3rem;display:block;letter-spacing:-.03em;line-height:1}
+.stat span{font-size:.82rem;color:#bcd2e8;display:block;margin-top:6px}
+
+/* ---------- SECTION HEAD ---------- */
+.shead{max-width:640px;margin-bottom:50px}
+.shead.center{margin-left:auto;margin-right:auto;text-align:center}
+
+/* ---------- SERVICES ---------- */
+.services{background:var(--gray)}
+.svc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:28px 24px;
+  display:flex;flex-direction:column;transition:.22s}
+.svc:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#fff}
+.svc .di{width:50px;height:50px;border-radius:14px;background:var(--gray);display:grid;place-items:center;margin-bottom:20px;transition:.22s}
+.svc:hover .di{background:var(--blue)}
+.svc .di svg{width:22px;height:27px;transition:.22s}
+.svc:hover .di svg{fill:#fff}
+.svc h3{font-size:1.08rem;margin-bottom:9px}
+.svc p{color:var(--muted);font-size:.9rem;flex:1;margin-bottom:18px}
+
+/* ---------- WHY / MOTIV ---------- */
+.why-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
+.why ul{list-style:none;display:grid;gap:18px;margin-top:26px}
+.why li{display:flex;gap:14px;align-items:flex-start}
+.why li .bd{width:36px;height:36px;border-radius:10px;background:var(--gray);flex:none;display:grid;place-items:center}
+.why li .bd svg{width:15px;height:19px}
+.why li b{font-family:'Poppins';font-weight:600;display:block;color:var(--charcoal);font-size:1.02rem}
+.why li span{color:var(--muted);font-size:.94rem}
+/* řezná kompozice – velký brandový motiv */
+.cutmotif{position:relative;aspect-ratio:1/1;display:grid;place-items:center}
+.cutmotif svg{width:78%}
+
+/* ---------- REFERENCE ---------- */
+.refs{background:var(--blue-900);color:#fff;position:relative;overflow:hidden}
+.refs h2{color:#fff}.refs .lead{color:#a9c2dd}
+.ref-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:46px}
+.ref-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ref{position:relative;border-radius:var(--r-md);overflow:hidden;aspect-ratio:4/5;
+  background:var(--blue-800) center/cover}
+.ref::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,34,63,.1),rgba(6,34,63,.82));
+  mix-blend-mode:multiply}
+.ref .meta{position:absolute;left:0;bottom:0;z-index:2;padding:22px;width:100%}
+.ref .tag{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);display:block;margin-bottom:6px}
+.ref h4{color:#fff;font-size:1.05rem;font-weight:600}
+.ref .pin{position:absolute;top:16px;right:16px;width:22px;height:27px;z-index:2;fill:var(--aqua);opacity:.9}
+
+/* ---------- EMERGENCY ---------- */
+.emerg{padding:96px 0}
+.emerg-card{background:var(--blue);border-radius:var(--r-lg);padding:54px 60px;color:#fff;
+  display:flex;align-items:center;gap:40px;position:relative;overflow:hidden}
+.emerg-card .bd{position:absolute;right:-30px;top:-60px;width:260px;opacity:.09;fill:#fff}
+.emerg-ring{width:92px;height:92px;border-radius:50%;border:2px solid rgba(255,255,255,.4);
+  display:grid;place-items:center;flex:none}
+.emerg-ring svg{width:34px;height:34px;fill:#fff}
+.emerg-info{flex:1;position:relative;z-index:1}
+.emerg-info small{font-family:'Inter';font-size:.95rem;color:#bcd2e8}
+.emerg-info .num{font-family:'Poppins';font-weight:700;font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.02em;margin:4px 0 8px}
+.emerg-info .num a{color:#fff}
+.emerg-info p{color:#bcd2e8;font-size:.95rem}
+.emerg-card .btn{position:relative;z-index:1}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--charcoal);color:#aeb6bf;padding:0}
+.foot-top{padding:70px 0 50px;display:grid;grid-template-columns:1.4fr 1fr 1.3fr 1.3fr;gap:40px}
+.foot-logo{margin-bottom:18px;display:flex;align-items:center}
+.foot-logo img{height:30px;width:auto;filter:brightness(0) invert(1)}
+footer p.about{max-width:300px;font-size:.93rem;color:#9aa3ad}
+footer h5{font-family:'Poppins';color:#fff;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:20px;font-weight:600}
+footer ul{list-style:none;display:grid;gap:11px}
+footer ul a{font-size:.94rem;color:#aeb6bf}
+footer ul a:hover{color:var(--aqua)}
+.foot-contact .ci{display:flex;gap:11px;margin-bottom:14px;font-size:.94rem;align-items:flex-start}
+.foot-contact .ci svg{width:17px;height:17px;fill:var(--aqua);flex:none;margin-top:3px}
+.foot-contact b{color:#fff;font-weight:600}
+.certs{border-top:1px solid rgba(255,255,255,.1);padding:26px 0;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.certs .ctitle{font-family:'Poppins';font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:#7d8893;font-weight:600;margin-right:6px}
+.cert{display:flex;align-items:center;justify-content:center;height:46px;padding:0 16px;
+  border:1px solid rgba(255,255,255,.18);border-radius:10px;font-family:'Poppins';font-weight:600;
+  font-size:.8rem;color:#cdd4db;text-align:center;line-height:1.1}
+.cert small{display:block;font-size:.62rem;color:#8b95a0;letter-spacing:.04em}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding:22px 0;display:flex;
+  justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.82rem;color:#7d8893}
+.socials{display:flex;gap:10px}
+.socials a{width:34px;height:34px;border-radius:9px;border:1px solid rgba(255,255,255,.18);
+  display:grid;place-items:center;transition:.2s}
+.socials a:hover{background:var(--aqua);border-color:var(--aqua)}
+.socials svg{width:16px;height:16px;fill:#cdd4db}
+.socials a:hover svg{fill:#04323b}
+
+/* ---------- MOBILE BAR ---------- */
+.mbar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:90;background:#fff;
+  border-top:1px solid var(--line);padding:9px 10px;gap:8px;box-shadow:0 -10px 30px -16px rgba(0,0,0,.25)}
+.mbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-family:'Poppins';
+  font-size:.72rem;font-weight:600;padding:8px;border-radius:12px}
+.mbar svg{width:19px;height:19px}
+.mbar .c1{background:var(--blue);color:#fff}.mbar .c1 svg{fill:#fff}
+.mbar .c2{background:var(--aqua);color:#04323b}.mbar .c2 svg{fill:#04323b}
+.mbar .c3{background:var(--gray);color:var(--blue)}.mbar .c3 svg{fill:var(--blue)}
+
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.6,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:1040px){
+  nav.main,.head-phone{display:none}.burger{display:block}
+  .hero-card{grid-template-columns:1fr}
+  .hero-photo{min-height:240px}
+  .hero-photo::before{background:linear-gradient(0deg,var(--blue) 2%,transparent 60%)}
+  .value-grid{grid-template-columns:1fr 1fr}
+  .statcard{grid-column:1/-1}
+  .svc-grid{grid-template-columns:repeat(3,1fr)}
+  .why-grid{grid-template-columns:1fr;gap:40px}.cutmotif{max-width:340px;margin:0 auto;order:-1}
+  .ref-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  section{padding:64px 0}
+  .hero-body{padding:42px 30px 44px}
+  .value-grid,.svc-grid,.ref-grid{grid-template-columns:1fr}
+  .head-actions .btn{display:none}
+  .emerg-card{flex-direction:column;text-align:center;padding:40px 28px;gap:24px}
+  .emerg-card .emerg-ring{margin:0 auto}
+  .foot-top{grid-template-columns:1fr}
+  .mbar{display:flex}body{padding-bottom:74px}
+  .ref-head{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== SVG DEFS ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- reálný tvar kapky z loga ROOFSYS -->
+  <symbol id="drop" viewBox="0 0 220.6 233.5">
+    <path d="M114.2,0c.4,52.5,60,76,60,125.4s-28.6,62.4-64,62.4-64-27.9-64-62.4C46.3,76,105.9,52.5,106.4,0,47.3,2.2,0,53.6,0,116.7s49.4,116.8,110.3,116.8,110.3-52.3,110.3-116.8S173.3,2.2,114.2,0"/>
+  </symbol>
+</defs></svg>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="wrap topbar">
+    <a href="#" class="logo" aria-label="ROOFSYS"><img src="roofsys.svg" alt="ROOFSYS"></a>
+    <nav class="main">
+      <a href="#">Úvod</a>
+      <a href="#sluzby">Služby</a>
+      <a href="#reference">Reference</a>
+      <a href="#o-nas">O nás</a>
+      <a href="#kariera">Kariéra</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <div class="head-actions">
+      <a href="tel:+420800100559" class="head-phone">
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.3 21 3 13.7 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1l-2.2 2.2z"/></svg>
+        +420 800 100 559
+      </a>
+      <a href="#kontakt" class="btn btn-primary">Kontaktujte nás
+        <span class="chip"><svg viewBox="0 0 100 124"><use href="#drop"/></svg></span>
+      </a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-card reveal">
+      <div class="hero-photo"></div>
+      <div class="hero-drop"><svg viewBox="0 0 100 124"><use href="#drop"/></svg></div>
+      <div class="hero-body">
+        <span class="eyebrow">Technika. Kvalita. Jistota.</span>
+        <h1>Řešení střech,<br>na která se můžete<br>spolehnout</h1>
+        <p>Navrhujeme, provádíme a servisujeme ploché střechy a hydroizolace pro průmyslové, komerční a veřejné stavby. S důrazem na kvalitu, bezpečnost a dlouhou životnost.</p>
+        <div class="hero-cta">
+          <a href="#sluzby" class="btn btn-aqua">Naše řešení
+            <span class="chip"><svg viewBox="0 0 100 124"><use href="#drop"/></svg></span></a>
+          <a href="#kontakt" class="btn btn-outline-light">Kontaktujte nás
+            <span class="chip"><svg viewBox="0 0 100 124"><use href="#drop"/></svg></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VALUE + STATS ===== -->
+<section class="value">
+  <div class="wrap">
+    <div class="value-grid">
+      <div class="vcard reveal">
+        <div class="di"><svg viewBox="0 0 100 124"><use href="#drop"/></svg></div>
+        <h3>Kompletní systémy</h3>
+        <p>Návrh, dodávka a realizace střešních a hydroizolačních systémů na klíč — od podkladu po finální detail.</p>
+        <a href="#sluzby" class="morelink">Více informací</a>
+      </div>
+      <div class="vcard reveal">
+        <div class="di"><svg viewBox="0 0 100 124"><use href="#drop"/></svg></div>
+        <h3>Technická preciznost</h3>
+        <p>Pracujeme s ověřenými technologiemi a klademe důraz na detail a kvalitu provedení každé zakázky.</p>
+        <a href="#o-nas" class="morelink">Více informací</a>
+      </div>
+      <div class="statcard reveal">
+        <svg class="sd" viewBox="0 0 100 124"><use href="#drop"/></svg>
+        <div class="stat">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6l-8-4Z"/></svg>
+          <b>15+</b><span>Let zkušeností</span>
+        </div>
+        <div class="stat">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M3 13h8V3H3v10Zm0 8h8v-6H3v6Zm10 0h8V11h-8v10Zm0-18v6h8V3h-8Z"/></svg>
+          <b>500+</b><span>Úspěšných projektů</span>
+        </div>
+        <div class="stat">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.5-4.3-4.3 1.6-1.6 2.7 2.7 5.8-5.8 1.6 1.6-7.4 7.4Z"/></svg>
+          <b>98%</b><span>Spokojených klientů</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="sluzby" class="services">
+  <div class="wrap">
+    <div class="shead reveal">
+      <span class="eyebrow">Co nabízíme</span>
+      <h2>Služby pro ploché střechy<br>od A do Z</h2>
+    </div>
+    <div class="svc-grid">
+      <div class="svc reveal"><div class="di"><svg viewBox="0 0 100 124"><use href="#drop"/></svg></div>
+        <h3>Ploché střechy</h3><p>Návrh a realizace plochých střech pro průmyslové, komerční a administrativní objekty.</p>
+        <a href="#kontakt" class="morelink">Více informací</a></div>
+      <div class="svc reveal"><div class="di"><svg viewBox="0 0 100 124"><use href="#drop"/></svg></div>
+        <h3>Hydroizolace</h3><p>Spolehlivé hydroizolační systémy pro střechy, terasy, balkony i spodní stavby.</p>
+        <a href="#kontakt" class="morelink">Více informací</a></div>
+      <div class="svc reveal"><div class="di"><svg viewBox="0 0 100 124"><use href="#drop"/></svg></div>
+        <h3>Servis &amp; údržba</h3><p>Pravidelné kontroly, opravy a údržba pro dlouhou životnost a bezpečnost vaší střechy.</p>
+        <a href="#kontakt" class="morelink">Více informací</a></div>
+      <div class="svc reveal"><div class="di"><svg viewBox="0 0 100 124"><use href="#drop"/></svg></div>
+        <h3>Klempířské práce</h3><p>Precizní klempířské detaily a zakázková výroba pro funkčnost i estetiku střechy.</p>
+        <a href="#kontakt" class="morelink">Více informací</a></div>
+      <div class="svc reveal"><div class="di"><svg viewBox="0 0 100 124"><use href="#drop"/></svg></div>
+        <h3>Revize &amp; poradenství</h3><p>Technické konzultace, posudky a návrhy řešení na míru vašemu objektu.</p>
+        <a href="#kontakt" class="morelink">Více informací</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY / MOTIV ===== -->
+<section id="o-nas" class="why">
+  <div class="wrap why-grid">
+    <div class="cutmotif reveal">
+      <svg viewBox="0 0 300 300">
+        <circle cx="150" cy="150" r="145" fill="var(--blue)"/>
+        <use href="#drop" x="75" y="68" width="150" height="159" fill="#fff"/>
+      </svg>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Proč ROOFSYS</span>
+      <h2>Moderní a spolehlivá značka v oblasti střech a hydroizolací</h2>
+      <p class="lead" style="margin-top:18px">Kapka z našeho loga není jen symbol. Je to závazek: chránit váš objekt před vodou s technickou přesností a bez kompromisů v kvalitě.</p>
+      <ul>
+        <li><span class="bd"><svg viewBox="0 0 100 124"><use href="#drop"/></svg></span>
+          <div><b>Odolné materiály</b><span>Pracujeme jen s prověřenými systémy renomovaných výrobců.</span></div></li>
+        <li><span class="bd"><svg viewBox="0 0 100 124"><use href="#drop"/></svg></span>
+          <div><b>Prověřené technologie</b><span>Postupy ověřené stovkami realizací napříč typy objektů.</span></div></li>
+        <li><span class="bd"><svg viewBox="0 0 100 124"><use href="#drop"/></svg></span>
+          <div><b>Dlouhá životnost</b><span>Důraz na detail, který rozhoduje o tom, jak dlouho střecha vydrží.</span></div></li>
+        <li><span class="bd"><svg viewBox="0 0 100 124"><use href="#drop"/></svg></span>
+          <div><b>Záruky a servis</b><span>Stojíme za svou prací — s jasnými zárukami a následným servisem.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REFERENCE ===== -->
+<section id="reference" class="refs">
+  <div class="wrap">
+    <div class="ref-head reveal">
+      <div>
+        <span class="eyebrow">Vybrané realizace</span>
+        <h2>Střechy, které mluví za nás</h2>
+      </div>
+      <a href="#reference" class="btn btn-aqua">Všechny reference
+        <span class="chip"><svg viewBox="0 0 100 124"><use href="#drop"/></svg></span></a>
+    </div>
+    <div class="ref-grid">
+      <div class="ref reveal" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80')">
+        <svg class="pin" viewBox="0 0 100 124"><use href="#drop"/></svg>
+        <div class="meta"><span class="tag">Průmysl</span><h4>Hydroizolace výrobní haly</h4></div>
+      </div>
+      <div class="ref reveal" style="background-image:url('https://images.unsplash.com/photo-1496307653780-42ee777d4833?auto=format&fit=crop&w=600&q=80')">
+        <svg class="pin" viewBox="0 0 100 124"><use href="#drop"/></svg>
+        <div class="meta"><span class="tag">Administrativa</span><h4>Plochá střecha kancelářské budovy</h4></div>
+      </div>
+      <div class="ref reveal" style="background-image:url('https://images.unsplash.com/photo-1449157291145-7efd050a4d0e?auto=format&fit=crop&w=600&q=80')">
+        <svg class="pin" viewBox="0 0 100 124"><use href="#drop"/></svg>
+        <div class="meta"><span class="tag">Komerce</span><h4>Rekonstrukce střechy obchodního centra</h4></div>
+      </div>
+      <div class="ref reveal" style="background-image:url('https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=600&q=80')">
+        <svg class="pin" viewBox="0 0 100 124"><use href="#drop"/></svg>
+        <div class="meta"><span class="tag">Veřejná stavba</span><h4>Servis střech bytového komplexu</h4></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EMERGENCY ===== -->
+<section class="emerg">
+  <div class="wrap">
+    <div class="emerg-card reveal">
+      <svg class="bd" viewBox="0 0 100 124"><use href="#drop"/></svg>
+      <div class="emerg-ring">
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.3 21 3 13.7 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1l-2.2 2.2z"/></svg>
+      </div>
+      <div class="emerg-info">
+        <small>Rychlá pomoc při haváriích střech</small>
+        <div class="num"><a href="tel:+420800100559">+420 800 100 559</a></div>
+        <p>Jsme k dispozici 24/7 po celé ČR.</p>
+      </div>
+      <a href="tel:+420800100559" class="btn btn-aqua">Nahlásit havárii
+        <span class="chip"><svg viewBox="0 0 100 124"><use href="#drop"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="kontakt">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-logo" aria-label="ROOFSYS"><img src="roofsys.svg" alt="ROOFSYS"></div>
+        <p class="about">Moderní a spolehlivá značka v oblasti střech a hydroizolací. Technika, kvalita a jistota pro průmyslové, komerční i veřejné stavby.</p>
+      </div>
+      <div>
+        <h5>Navigace</h5>
+        <ul>
+          <li><a href="#">Úvod</a></li>
+          <li><a href="#sluzby">Služby</a></li>
+          <li><a href="#reference">Reference</a></li>
+          <li><a href="#o-nas">O nás</a></li>
+          <li><a href="#kariera">Kariéra</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Služby</h5>
+        <ul>
+          <li><a href="#sluzby">Ploché střechy</a></li>
+          <li><a href="#sluzby">Hydroizolace</a></li>
+          <li><a href="#sluzby">Servis &amp; údržba</a></li>
+          <li><a href="#sluzby">Klempířské práce</a></li>
+          <li><a href="#sluzby">Revize &amp; poradenství</a></li>
+        </ul>
+      </div>
+      <div class="foot-contact">
+        <h5>ROOFSYS s.r.o.</h5>
+        <div class="ci"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></svg>
+          <span>Průmyslová 1234/56<br>101 00 Praha 10 – ČR</span></div>
+        <div class="ci"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3V5Zm9 7 8-5H4l8 5Z"/></svg><span><b>info@roofsys.cz</b></span></div>
+        <div class="ci"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2c1.7 0 3.2 2.6 3.7 6H8.3C8.8 6.6 10.3 4 12 4ZM4.3 10h3c-.1 1.3-.1 2.7 0 4h-3a8 8 0 0 1 0-4Zm0 6h3.4c.5 3 1.6 5.3 2.9 5.6A8 8 0 0 1 4.3 16Zm15.4 0a8 8 0 0 1-6.3 5.6c1.3-.3 2.4-2.6 2.9-5.6h3.4Z"/></svg>
+          <span><b>www.roofsys.cz</b></span></div>
+      </div>
+    </div>
+
+    <div class="certs">
+      <span class="ctitle">Důvěra &amp; kvalita</span>
+      <span class="cert">ČLEN<br><small>SPS</small></span>
+      <span class="cert">ISO<br><small>9001</small></span>
+      <span class="cert">ISO<br><small>14001</small></span>
+      <span class="cert">CE</span>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 ROOFSYS s.r.o. · Všechna práva vyhrazena</span>
+      <div style="display:flex;align-items:center;gap:18px">
+        <span>Zásady ochrany osobních údajů</span>
+        <div class="socials">
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.4 8.65 22 10.6 22 14v7h-4v-6.2c0-1.5-.03-3.4-2.07-3.4-2.07 0-2.39 1.6-2.39 3.3V21H9V9Z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1Z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5-1a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm0 2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H7Z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== MOBILE BAR ===== -->
+<div class="mbar">
+  <a href="tel:+420800100559" class="c1"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.3 21 3 13.7 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1l-2.2 2.2z"/></svg>Zavolat</a>
+  <a href="#kontakt" class="c2"><svg viewBox="0 0 24 24"><path d="M20 4h-3.2L15 2H9L7.2 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm-8 13a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z"/></svg>Poptávka</a>
+  <a href="tel:+420800100559" class="c3"><svg viewBox="0 0 100 124"><use href="#drop"/></svg>Havárie</a>
+</div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)});
+document.getElementById('burger').addEventListener('click',()=>document.querySelector('#sluzby').scrollIntoView({behavior:'smooth'}));
+</script>
+</body>
+</html>
